@@ -100,3 +100,60 @@ SELECT
 FROM obat o
 LEFT JOIN transaksi_resep t ON o.id_obat = t.id_obat
 WHERE t.id_transaksi IS NULL;
+
+-- Tugas pert. 12
+
+-- Level 1 Scalar Subquery
+-- Tampilkan daftar obat (id_obat), nama_obat, stok) yang memiliki jumlah stok dibawah rata-rata stok di seluruh obat di apotek
+
+
+--  Level 2 Subquery Nilai Ekstrem
+-- Tampilkan rincian transaksi dari transaksi_resep yang memiliki jumlah_beli paling tinggi (sama dengan niai MAX(jumlah_beli))
+
+
+
+-- Level 3 Multi-Row Subquery
+-- Gunakan klausa IN untuk menampilkan daftar kategori dari tabel kategori_obat yang memiliki produk obat dengan harga_satuan > 20000.
+
+
+-- Level 4 Pembuatan VIEW
+-- Buatlah sebuah VIEW bernama v_rekap_kategori yang menampilkan nama_kategori, jumlah jenis obat, dan total nilai aset (SUM(stok * harga_satuan)). Tampilkan isinya dengan select * FROM v_rekap_kategori;
+
+
+
+-- Level 1: Scalar Subquery
+-- Menampilkan obat dengan stok di bawah rata-rata seluruh obat
+SELECT id_obat, nama_obat, stok
+FROM obat
+WHERE stok < (SELECT AVG(stok) FROM obat);
+
+
+-- Level 2: Subquery Nilai Ekstrem
+-- Menampilkan rincian transaksi dengan jumlah_beli tertinggi
+SELECT *
+FROM transaksi_resep
+WHERE jumlah_beli = (SELECT MAX(jumlah_beli) FROM transaksi_resep);
+
+
+-- Level 3: Multi-Row Subquery
+-- Menampilkan daftar kategori yang memiliki obat dengan harga_satuan > 20000
+SELECT id_kategori, nama_kategori
+FROM kategori_obat
+WHERE id_kategori IN (
+    SELECT id_kategori 
+    FROM obat 
+    WHERE harga_satuan > 20000
+);
+
+
+-- Level 4: Pembuatan VIEW
+-- Membuat VIEW rekap per kategori dan menampilkan isinya
+CREATE OR REPLACE VIEW v_rekap_kategori AS
+SELECT k.nama_kategori,
+       COUNT(o.id_obat) AS jumlah_jenis_obat,
+       COALESCE(SUM(o.stok * o.harga_satuan), 0) AS total_nilai_aset
+FROM kategori_obat k
+LEFT JOIN obat o ON k.id_kategori = o.id_kategori
+GROUP BY k.id_kategori, k.nama_kategori;
+
+SELECT * FROM v_rekap_kategori;
