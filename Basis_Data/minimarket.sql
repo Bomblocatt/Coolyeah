@@ -428,9 +428,9 @@ GRANT 'r_manajer'  TO 'manajer_pusat'@'localhost';
 GRANT 'r_admin_db' TO 'admin_blater'@'localhost';
 
 
-SET DEFAULT ROLE r_kasir FOR 'kasir_aisyah'@'localhost';
-SET DEFAULT ROLE r_manajer FOR 'manajer_pusat'@'localhost';
-SET DEFAULT ROLE r_admin_db FOR 'admin_blater'@'localhost';
+SET DEFAULT ROLE 'r_kasir' TO 'kasir_aisyah'@'localhost';
+SET DEFAULT ROLE 'r_manajer' TO 'manajer_pusat'@'localhost';
+SET DEFAULT ROLE 'r_admin_db' TO 'admin_blater'@'localhost';
 
 
 -- REVOKE: kasir tidak punya hak hapus
