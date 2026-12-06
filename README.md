@@ -1,3 +1,3 @@
-# Algorithm_and_Programming
+# Code-ing
 # Database
 Praktikum and mata kuliah
