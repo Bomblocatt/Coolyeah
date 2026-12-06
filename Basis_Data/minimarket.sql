@@ -1,6 +1,6 @@
+DROP DATABASE IF EXISTS minimarket;
 CREATE DATABASE minimarket;
 USE minimarket;
-
 -- 1. DDL : CREATE TABLE (3NF)
 CREATE TABLE pusat (
     no_pusat      CHAR(4)      NOT NULL,
@@ -366,9 +366,16 @@ CREATE INDEX idx_barang_nama    ON barang (nama_barang);
 CREATE INDEX idx_member_nama    ON member (nama_member);
 
 -- 5.4 EXPLAIN SESUDAH INDEX 
+EXPLAIN
 SELECT no_transaksi, nominal_tunai
 FROM transaksi_pembelian
 WHERE tgl_waktu >= '2026-10-01 00:00:00' AND tgl_waktu < '2026-10-02 00:00:00';
+
+EXPLAIN
+SELECT no_transaksi, tgl_waktu, nominal_tunai
+FROM transaksi_pembelian
+WHERE no_cabang = 'C002'
+  AND tgl_waktu >= '2026-10-01 00:00:00' AND tgl_waktu < '2026-10-08 00:00:00';
 
 EXPLAIN
 SELECT no_transaksi, tgl_waktu, nominal_tunai
@@ -393,6 +400,7 @@ DELETE FROM transaksi_pembelian WHERE no_transaksi LIKE 'TX%';
 SELECT COUNT(*) AS baris_setelah_bersih FROM transaksi_pembelian;   
 
 -- 6. DCL : HAK AKSES BERBASIS PERAN (RBAC, least privilege)
+DROP USER IF EXISTS 'kasir_aisyah'@'localhost', 'manajer_pusat'@'localhost', 'admin_blater'@'localhost';
 DROP ROLE IF EXISTS 'r_kasir', 'r_manajer', 'r_admin_db';
 CREATE ROLE 'r_kasir', 'r_manajer', 'r_admin_db';
 
