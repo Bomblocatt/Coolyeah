@@ -324,7 +324,7 @@ SELECT * FROM v_omzet_cabang;
 -- 5. INDEX + BUKTI EXPLAIN (SEBELUM vs SESUDAH)
 -- 5.1 Data sintetis 50.000 baris 
 
-SET SESSION cte_max_recursion_depth = 50000;
+SET SESSION max_recursive_iterations = 50000;
 INSERT INTO transaksi_pembelian
 (no_transaksi, tgl_waktu, nominal_tunai, voucher, ppn, poin, no_cabang, no_member, no_kasir)
 WITH RECURSIVE seq AS (
